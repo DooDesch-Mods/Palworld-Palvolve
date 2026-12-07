@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **Evolving a Pal no longer empties your feedbag.** A form with a bigger stomach used to start nearly empty, so the Pal ate four or five pieces of food right after the evolution. It now keeps how full it was, so a Pal that was 80% full stays 80% full.
+
 ## [2.1.5] - 2026-11-24
 
 ### Added

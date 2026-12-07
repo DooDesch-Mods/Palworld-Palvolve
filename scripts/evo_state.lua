@@ -176,8 +176,10 @@ end
 --- created, and never recomputes it, so without this an evolved Pal keeps the
 --- old form's hunger capacity until a box round trip rebuilds it. There is no
 --- setter, so the field is written on
---- both copies, like CharacterID. The current fill is clamped to the new
---- maximum, which matters when the swap goes to a smaller stomach.
+--- both copies, like CharacterID. The current fill keeps its share of the
+--- maximum: a Pal that was 80% full stays 80% full. Keeping the raw value
+--- instead made a bigger stomach look nearly empty, so the Pal ate its way
+--- through the feedbag right after evolving (issue #18).
 local stomachTable = nil
 local function maxStomachFor(characterId)
     if stomachTable == nil then
@@ -198,9 +200,18 @@ local function maxStomachFor(characterId)
 end
 local function writeMaxStomachUnsafe(param, maxStomach)
     for _, save in ipairs({ param.SaveParameter, param.SaveParameterMirror }) do
-        save.MaxFullStomach = maxStomach
+        local oldMax = tonumber(save.MaxFullStomach)
         local current = tonumber(save.FullStomach)
-        if current and current > maxStomach then save.FullStomach = maxStomach end
+        save.MaxFullStomach = maxStomach
+        if current then
+            local fill = current
+            if oldMax and oldMax > 0 and oldMax ~= maxStomach then
+                fill = current * maxStomach / oldMax
+            end
+            if fill > maxStomach then fill = maxStomach end
+            if fill < 0 then fill = 0 end
+            if fill ~= current then save.FullStomach = fill end
+        end
     end
 end
 local function syncMaxStomach(param, characterId)
