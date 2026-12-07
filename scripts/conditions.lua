@@ -216,8 +216,8 @@ end
 
 -- keepUserdata hands each element to fn as UE4SS returned it. An FName array
 -- element comes back as the FName itself, which has ToString but no get, so
--- unwrapping it failed on the first entry and the whole list read as
--- unreadable (issue #19: a Pal with Legend failed hasPassive:Legend).
+-- unwrapping it would fail on the first entry and the whole list would read
+-- as unreadable.
 local function forEachInArray(arr, fn, state, keepUserdata)
     if not arr then return false end
     local okLength, count = pcall(arrayLength, arr)

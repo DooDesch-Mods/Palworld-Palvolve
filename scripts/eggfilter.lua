@@ -56,7 +56,7 @@ end
 -- fragment or nil.
 local function normalizeEgg(eggData, hatchedParam)
     local changed = nil
-    pcall(function()
+    local okEgg, eggErr = pcall(function()
         if not (eggData and eggData:IsValid()) then return end
         -- Never normalize a base-game special egg (mutation / WorldTree). Their
         -- special result is tied to the egg's item type (StaticId), not its
@@ -75,9 +75,9 @@ local function normalizeEgg(eggData, hatchedParam)
             eggData.CharacterID = FName(base)
             -- The egg's SaveParameter stays empty until the game rolls the Pal
             -- (IVs, passives, moves, HP) from the egg's CharacterID. A Large
-            -- Incubator slot is visible here long before that roll, and writing
-            -- a species into the empty SaveParameter made the game treat it as
-            -- already rolled: the Pal hatched with zero IVs, no passives, no
+            -- Incubator slot is visible here long before that roll, and a
+            -- species in the empty SaveParameter makes the game treat it as
+            -- already rolled: the Pal hatches with zero IVs, no passives, no
             -- moves and 0 HP (issue #19). So the species goes into
             -- SaveParameter only once the roll has filled it.
             local inner = "None"
@@ -89,14 +89,14 @@ local function normalizeEgg(eggData, hatchedParam)
             end
             local after = Config.canonicalId(eggData.CharacterID:ToString())
             changed = eggId .. " -> " .. base
-            if inner == "None" or inner == "" then changed = changed .. " (not rolled yet)" end
+            if okInner and (inner == "None" or inner == "") then changed = changed .. " (not rolled yet)" end
             if after ~= base then changed = changed .. " (could not update egg species, still " .. after .. ")" end
             eggId = base
         end
         -- mirror the notification copy onto the decided base, but only when it
         -- still holds an evolved form (never touch a normal egg's species)
         if hatchedParam then
-            pcall(function()
+            local okMirror, mirrorErr = pcall(function()
                 -- A Large Incubator slot carries an empty record (Level 0)
                 -- until its own egg finishes; only a filled one is mirrored.
                 local level = tonumber(hatchedParam.Level)
@@ -107,8 +107,14 @@ local function normalizeEgg(eggData, hatchedParam)
                     if not changed then changed = hp .. " -> " .. eggId .. " (hatch notification)" end
                 end
             end)
+            if not okMirror then
+                Log(string.format("[WARN] Egg filter: hatch notification copy not mirrored (%s)", tostring(mirrorErr)))
+            end
         end
     end)
+    if not okEgg then
+        Log(string.format("[WARN] Egg filter: egg not normalized (%s)", tostring(eggErr)))
+    end
     return changed
 end
 

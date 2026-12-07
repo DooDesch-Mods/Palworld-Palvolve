@@ -175,11 +175,10 @@ end
 --- The game copies MaxFullStomach from the species row once, when the Pal is
 --- created, and never recomputes it, so without this an evolved Pal keeps the
 --- old form's hunger capacity until a box round trip rebuilds it. There is no
---- setter, so the field is written on
---- both copies, like CharacterID. The current fill keeps its share of the
---- maximum: a Pal that was 80% full stays 80% full. Keeping the raw value
---- instead made a bigger stomach look nearly empty, so the Pal ate its way
---- through the feedbag right after evolving (issue #18).
+--- setter, so the field is written on both copies, like CharacterID. The
+--- current fill keeps its share of the maximum: a Pal that was 80% full stays
+--- 80% full. With the raw value a bigger stomach would look nearly empty and
+--- the Pal would eat through the feedbag right after evolving (issue #18).
 local stomachTable = nil
 local function maxStomachFor(characterId)
     if stomachTable == nil then
