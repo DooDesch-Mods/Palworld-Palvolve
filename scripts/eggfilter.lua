@@ -73,9 +73,23 @@ local function normalizeEgg(eggData, hatchedParam)
         local base = pickBase(eggId)
         if base then
             eggData.CharacterID = FName(base)
-            pcall(function() eggData.SaveParameter.CharacterID = FName(base) end)
+            -- The egg's SaveParameter stays empty until the game rolls the Pal
+            -- (IVs, passives, moves, HP) from the egg's CharacterID. A Large
+            -- Incubator slot is visible here long before that roll, and writing
+            -- a species into the empty SaveParameter made the game treat it as
+            -- already rolled: the Pal hatched with zero IVs, no passives, no
+            -- moves and 0 HP (issue #19). So the species goes into
+            -- SaveParameter only once the roll has filled it.
+            local inner = "None"
+            local okInner, innerErr = pcall(function() inner = eggData.SaveParameter.CharacterID:ToString() end)
+            if not okInner then
+                Log(string.format("[WARN] Egg filter: egg SaveParameter unreadable (%s), left as is", tostring(innerErr)))
+            elseif inner ~= "None" and inner ~= "" then
+                eggData.SaveParameter.CharacterID = FName(base)
+            end
             local after = Config.canonicalId(eggData.CharacterID:ToString())
             changed = eggId .. " -> " .. base
+            if inner == "None" or inner == "" then changed = changed .. " (not rolled yet)" end
             if after ~= base then changed = changed .. " (could not update egg species, still " .. after .. ")" end
             eggId = base
         end
@@ -83,6 +97,10 @@ local function normalizeEgg(eggData, hatchedParam)
         -- still holds an evolved form (never touch a normal egg's species)
         if hatchedParam then
             pcall(function()
+                -- A Large Incubator slot carries an empty record (Level 0)
+                -- until its own egg finishes; only a filled one is mirrored.
+                local level = tonumber(hatchedParam.Level)
+                if not level or level < 1 then return end
                 local hp = Config.canonicalId(hatchedParam.CharacterID:ToString())
                 if hp ~= eggId and isTarget(hp) then
                     hatchedParam.CharacterID = FName(eggId)

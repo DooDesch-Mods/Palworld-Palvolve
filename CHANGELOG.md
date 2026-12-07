@@ -4,7 +4,9 @@
 
 ### Fixed
 
-- **Evolving a Pal no longer empties your feedbag.** A form with a bigger stomach used to start nearly empty, so the Pal ate four or five pieces of food right after the evolution. It now keeps how full it was, so a Pal that was 80% full stays 80% full.
+- **Evolving a Pal no longer empties your feedbag.** A form with a bigger stomach used to start nearly empty, so the Pal ate four or five pieces of food right after the evolution. It now keeps how full it was, so a Pal that was 80% full stays 80% full. Thanks to Valdacil for the report and Narayan for finding the cause.
+- **Evolutions that need a passive now see it.** A route like Starryon to Frostallion Noct stayed greyed out with "must have Legend passive", even when the Pal had Legend. Every "Has passive" condition failed this way. Thanks to Valdacil for the report.
+- **The egg filter no longer hatches blank Pals from the Large Incubator.** Eggs came out with zero IVs, no passives, no moves and 0 HP. Eggs that already sat in a Large Incubator with the filter on before this update can still hatch blank. Thanks to Valdacil for the report and the test file.
 
 ## [2.1.5] - 2026-11-24
 
