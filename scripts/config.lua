@@ -1329,7 +1329,7 @@ local Config = {
         minLevel = 30,
         stone = "adaptation",
         enabled = true
-    }, -- Gumoss -> Gumoss Botan
+    }, -- Gumoss -> Gumoss (Special)
     {
         from = "RaijinDaughter",
         to = "RaijinDaughter_Water",

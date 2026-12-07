@@ -51,7 +51,7 @@ end
 -- A failed record write costs the player one line per session; without it the failure only
 -- ever reaches the server log.
 local function noticeRecordFailure(playerCtx, uid, msg)
-    -- Species that share a Palpedia slot with their base (Gumoss Botan) have no own
+    -- Species that share a Palpedia slot with their base (Gumoss (Special)) have no own
     -- EPalTribeID, so the game keeps no capture record for them and there are no
     -- catch-gated recipes to unlock. Nothing is wrong there, so the player is not asked
     -- to report it - unlike a missing enum, which breaks every species and does count

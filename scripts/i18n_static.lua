@@ -308,7 +308,7 @@ return {
             ["fusePickFinal"] = "Both Pals become %s for good",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Special)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -621,7 +621,7 @@ return {
             ["fusePickFinal"] = "Beide Pals werden dauerhaft zu %s",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Spezial)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -934,7 +934,7 @@ return {
             ["fusePickFinal"] = "両方のパルが永久に%sになります",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "ナエモチ Botan",
+            ["PlantSlime_Flower"] = "ナエモチ (特殊)",
             ["WindChimes"] = "シメナワ",
             ["WindChimes_Ice"] = "オバケナワ",
             ["ElecSnail_Fire"] = "デンツム Ignis",
@@ -1247,7 +1247,7 @@ return {
             ["fusePickFinal"] = "两只帕鲁将永久变为%s",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "叶泥泥 Botan",
+            ["PlantSlime_Flower"] = "叶泥泥 (特殊)",
             ["WindChimes"] = "吊缚灵",
             ["WindChimes_Ice"] = "冰缚灵",
             ["ElecSnail_Fire"] = "电涡蜗 Ignis",
@@ -1560,7 +1560,7 @@ return {
             ["fusePickFinal"] = "兩隻帕魯將永久變為%s",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "葉泥泥 Botan",
+            ["PlantSlime_Flower"] = "葉泥泥 (特殊)",
             ["WindChimes"] = "吊縛靈",
             ["WindChimes_Ice"] = "冰縛靈",
             ["ElecSnail_Fire"] = "電渦蝸 Ignis",
@@ -1873,7 +1873,7 @@ return {
             ["fusePickFinal"] = "두 팰 모두 영구적으로 %s(이)가 됩니다",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "초롱이 Botan",
+            ["PlantSlime_Flower"] = "초롱이 (특수)",
             ["WindChimes"] = "건다리",
             ["WindChimes_Ice"] = "유령건다리",
             ["ElecSnail_Fire"] = "전팽이 Ignis",
@@ -2186,7 +2186,7 @@ return {
             ["fusePickFinal"] = "Les deux Pals deviennent définitivement %s",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Spécial)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -2499,7 +2499,7 @@ return {
             ["fusePickFinal"] = "Entrambi i Pal diventano %s per sempre",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Speciale)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -2812,7 +2812,7 @@ return {
             ["fusePickFinal"] = "Ambos Pals se convierten en %s para siempre",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Especial)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -3125,7 +3125,7 @@ return {
             ["fusePickFinal"] = "Ambos Pals se convierten en %s para siempre",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Especial)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -3438,7 +3438,7 @@ return {
             ["fusePickFinal"] = "Ambos os Pals se tornam %s para sempre",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Especial)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -3751,7 +3751,7 @@ return {
             ["fusePickFinal"] = "Оба Пала навсегда станут %s",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Гумосс Botan",
+            ["PlantSlime_Flower"] = "Гумосс (Особый)",
             ["WindChimes"] = "Хангю",
             ["WindChimes_Ice"] = "Хангю Крист",
             ["ElecSnail_Fire"] = "Снок Ignis",
@@ -4064,7 +4064,7 @@ return {
             ["fusePickFinal"] = "Oba Pale na stałe zmienią się w %s",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Specjalny)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -4377,7 +4377,7 @@ return {
             ["fusePickFinal"] = "Her iki Pal da kalıcı olarak %s olur",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Özel)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -4690,7 +4690,7 @@ return {
             ["fusePickFinal"] = "พาลทั้งสองจะกลายเป็น %s อย่างถาวร",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (พิเศษ)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -5003,7 +5003,7 @@ return {
             ["fusePickFinal"] = "Cả hai Pal sẽ vĩnh viễn trở thành %s",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Đặc biệt)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
@@ -5316,7 +5316,7 @@ return {
             ["fusePickFinal"] = "Kedua Pal menjadi %s selamanya",
         },
         palNames = {
-            ["PlantSlime_Flower"] = "Gumoss Botan",
+            ["PlantSlime_Flower"] = "Gumoss (Spesial)",
             ["WindChimes"] = "Hangyu",
             ["WindChimes_Ice"] = "Hangyu Cryst",
             ["ElecSnail_Fire"] = "Snock Ignis",
