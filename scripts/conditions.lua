@@ -214,14 +214,18 @@ local function remoteValue(value)
     return value:get()
 end
 
-local function forEachInArray(arr, fn, state)
+-- keepUserdata hands each element to fn as UE4SS returned it. An FName array
+-- element comes back as the FName itself, which has ToString but no get, so
+-- unwrapping it failed on the first entry and the whole list read as
+-- unreadable (issue #19: a Pal with Legend failed hasPassive:Legend).
+local function forEachInArray(arr, fn, state, keepUserdata)
     if not arr then return false end
     local okLength, count = pcall(arrayLength, arr)
     if not okLength or type(count) ~= "number" then return false end
     for i = 1, count do
         local okValue, value = pcall(arrayValue, arr, i)
         if not okValue then return false end
-        if type(value) == "userdata" then
+        if type(value) == "userdata" and not keepUserdata then
             local okRemote, unwrapped = pcall(remoteValue, value)
             if not okRemote then return false end
             value = unwrapped
@@ -745,12 +749,31 @@ local NUMERIC_PARAM_BOUNDS = {
 
 local function fnameStringUnsafe(value)
     if type(value) == "string" then return value end
-    if value and value.ToString then return value:ToString() end
-    return tostring(value)
+    return value:ToString()
+end
+
+local function unwrappedFNameStringUnsafe(value)
+    return value:get():ToString()
+end
+
+-- Same order as PalPassives.readName: the element is usually the FName
+-- itself; a wrapped one is unwrapped only when ToString fails.
+local function readFName(value)
+    local ok, name = pcall(fnameStringUnsafe, value)
+    if ok and type(name) == "string" then return true, name end
+    if type(value) == "userdata" then
+        ok, name = pcall(unwrappedFNameStringUnsafe, value)
+        if ok and type(name) == "string" then return true, name end
+    end
+    return false, nil
 end
 
 local function visitFName(value, state)
-    local ok, name = pcall(fnameStringUnsafe, value)
+    local ok, name = readFName(value)
+    if not ok then
+        state.unreadable = true
+        return false
+    end
     -- Lower case on both sides, for the reason inParty gives below: an FName
     -- compares case-insensitively inside the engine but hands back whichever
     -- spelling the session registered first. A raw compare here made a Pal that
@@ -775,7 +798,8 @@ PARAM_EVAL.hasPassive = function(ctx, passiveId)
     local ok, list = pcall(passiveListUnsafe, ctx.param)
     if not ok or not list then return nil end
     local state = { want = tostring(passiveId):lower(), found = false }
-    if not forEachInArray(list, visitFName, state) then return nil end
+    if not forEachInArray(list, visitFName, state, true) then return nil end
+    if state.unreadable and not state.found then return nil end
     return state.found
 end
 
