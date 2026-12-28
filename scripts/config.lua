@@ -194,7 +194,10 @@ local Config = {
         -- Written into PalSchema files at every start (fusiondata.lua), so a
         -- change applies on the next game start. Materials are
         -- "ItemId:count" entries separated by commas, at most four.
-        altarTechLevel = 43,
+        -- The technology menu has eight normal slots per level. A ninth entry
+        -- slides under the Ancient Technology column, so the default is a level
+        -- the base game leaves room on.
+        altarTechLevel = 48,
         shardRecipe = "Palvolve_EvolutionStone:1,PalFluid:5,Pal_crystal_S:10",
         coreRecipe = "Palvolve_PrestigeStone:1,Palvolve_FusionShard:5,MeteorDrop:10,NightStone:3",
         altarMaterials = "PalCrystal_Ex:10,StealIngot:20,Pal_crystal_S:50",

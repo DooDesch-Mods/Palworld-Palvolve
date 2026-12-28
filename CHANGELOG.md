@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+
+- **The Fusion Altar is visible in the technology menu again.** It now unlocks at level 48 instead of 43. A game update filled the level 43 row, which pushed the altar under the Ancient Technology column. If you set `altarTechLevel` yourself, your value stays. Thanks to Grace Ashcroft for the report.
+
 ## [2.1.6] - 2026-12-07
 
 ### Changed

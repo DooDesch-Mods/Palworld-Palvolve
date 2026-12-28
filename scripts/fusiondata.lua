@@ -31,7 +31,7 @@ local DEFAULTS = {
     shardRecipe = "Palvolve_EvolutionStone:1,PalFluid:5,Pal_crystal_S:10",
     coreRecipe = "Palvolve_PrestigeStone:1,Palvolve_FusionShard:5,MeteorDrop:10,NightStone:3",
     altarMaterials = "PalCrystal_Ex:10,StealIngot:20,Pal_crystal_S:50",
-    altarTechLevel = 43,
+    altarTechLevel = 48,
 }
 
 local function materials(key)
